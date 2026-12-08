@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu Memory - Projet Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🧠 Jeu Memory</h1>
+        <p>Retrouvez toutes les paires en un minimum de coups et de temps !</p>
+    </header>
+
+    <main class="container">
+        <!-- Panneau de contrôle et statistiques -->
+        <section class="controls">
+            <div class="level-selector">
+                <label for="difficulty">Niveau :</label>
+                <select id="difficulty">
+                    <option value="easy">Facile (4x3 - 6 paires)</option>
+                    <option value="medium" selected>Moyen (4x4 - 8 paires)</option>
+                    <option value="hard">Difficile (6x4 - 12 paires)</option>
+                </select>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">Coups : <span id="moves">0</span></div>
+                <div class="stat-box">Temps : <span id="timer">00:00</span></div>
+            </div>
+
+            <button id="restart-btn" class="btn">🔄 Nouvelle Partie</button>
+        </section>
+
+        <!-- Affichage des meilleurs scores (localStorage) -->
+        <section class="best-scores">
+            <h3>🏆 Meilleurs Scores (<span id="current-level-label">Moyen</span>)</h3>
+            <p>Moins de coups : <strong id="best-moves">--</strong> | Meilleur temps : <strong id="best-time">--</strong></p>
+        </section>
+
+        <!-- Grille de jeu générée dynamiquement par JS -->
+        <section id="game-board" class="game-board medium"></section>
+    </main>
+
+    <!-- Modale de victoire -->
+    <div id="victory-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Félicitations !</h2>
+            <p>Vous avez terminé le niveau <span id="modal-level"></span>.</p>
+            <div class="modal-stats">
+                <p>Nombre de coups : <strong id="final-moves"></strong></p>
+                <p>Temps réalisé : <strong id="final-time"></strong></p>
+            </div>
+            <p id="new-record-msg" class="record-badge hidden">✨ Nouveau Record !</p>
+            <button id="play-again-btn" class="btn">Rejouer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* Variables CSS pour faciliter la maintenance et le design */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f3f4f6;
+    --card-back: #1e293b;
+    --card-front: #ffffff;
+    --text-color: #1f2937;
+    --success-color: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Barre de contrôles */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    gap: 10px;
+}
+
+select, .btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.stat-box span {
+    color: var(--primary-color);
+}
+
+/* Meilleurs scores */
+.best-scores {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+/* Grille de jeu */
+.game-board {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    perspective: 1000px; /* Nécessaire pour l'effet 3D */
+    margin-top: 10px;
+}
+
+/* Configurations de colonnes selon le niveau */
+.game-board.easy {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 550px;
+}
+
+.game-board.medium {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 550px;
+}
+
+.game-board.hard {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 750px;
+}
+
+/* Style et animation 3D des cartes */
+.card {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-front {
+    background-color: #d1fae5;
+    border: 2px solid var(--success-color);
+    animation: pulse 0.5s ease;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    user-select: none;
+}
+
+.card-back {
+    background: linear-gradient(135deg, var(--card-back), #334155);
+    color: white;
+    font-size: 2rem;
+}
+
+.card-back::after {
+    content: "?";
+    opacity: 0.5;
+}
+
+.card-front {
+    background-color: var(--card-front);
+    transform: rotateY(180deg);
+    font-size: 2.8rem;
+}
+
+@keyframes pulse {
+    0% { transform: rotateY(180deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.08); }
+    100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Fenêtre Modale de victoire */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.modal-stats {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.record-badge {
+    background-color: #fef3c7;
+    color: #b45309;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* Responsive pour mobiles */
+@media (max-width: 600px) {
+    .game-board.hard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .card-front {
+        font-size: 2rem;
+    }
+    .controls {
+        justify-content: center;
+    }
+}
